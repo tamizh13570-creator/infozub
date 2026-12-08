@@ -1,17 +1,18 @@
 :root {
-  --bg: #f4f6f9;
-  --surface: #ffffff;
-  --surface-subtle: #f8fafc;
-  --border: #e2e8f0;
-  --text: #0f172a;
-  --text-muted: #64748b;
-  --primary: #2563eb;
-  --primary-hover: #1d4ed8;
-  --danger: #dc2626;
-  --danger-hover: #b91c1c;
-  --danger-bg: #fef2f2;
-  --success: #059669;
-  --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+  color-scheme: dark;
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-subtle: #334155;
+  --border: #334155;
+  --text: #f8fafc;
+  --text-muted: #94a3b8;
+  --primary: #3b82f6;
+  --primary-hover: #2563eb;
+  --danger: #f87171;
+  --danger-hover: #ef4444;
+  --danger-bg: rgba(239, 68, 68, 0.14);
+  --success: #10b981;
+  --shadow: 0 4px 12px rgba(2, 6, 23, 0.45);
   --radius: 12px;
 }
 
@@ -162,7 +163,7 @@ textarea {
   font: inherit;
   font-size: 0.92rem;
   color: var(--text);
-  background: var(--surface);
+  background: var(--bg);
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
@@ -171,7 +172,7 @@ select:focus,
 textarea:focus {
   outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.28);
 }
 
 .btn {
@@ -229,18 +230,18 @@ textarea:focus {
 }
 
 .btn-danger {
-  background: var(--danger);
+  background: #dc2626;
   color: #ffffff;
 }
 
 .btn-danger:hover {
-  background: var(--danger-hover);
+  background: #b91c1c;
 }
 
 .btn-danger-outline {
   background: var(--surface);
   color: var(--danger);
-  border-color: #fecaca;
+  border-color: rgba(248, 113, 113, 0.35);
 }
 
 .btn-danger-outline:hover {
@@ -330,8 +331,8 @@ textarea:focus {
 }
 
 .expense-item:hover {
-  border-color: #cbd5e1;
-  background: #fcfdff;
+  border-color: #475569;
+  background: #263449;
 }
 
 .expense-main {
@@ -359,8 +360,8 @@ textarea:focus {
   border-radius: 999px;
   font-size: 0.74rem;
   font-weight: 600;
-  background: #eff6ff;
-  color: #1d4ed8;
+  background: rgba(59, 130, 246, 0.16);
+  color: #93c5fd;
 }
 
 .expense-meta {
@@ -449,15 +450,17 @@ textarea:focus {
 }
 
 .modal {
-  border: none;
+  border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 0;
   width: min(460px, calc(100vw - 32px));
-  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.22);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 20px 45px rgba(2, 6, 23, 0.6);
 }
 
 .modal::backdrop {
-  background: rgba(15, 23, 42, 0.45);
+  background: rgba(2, 6, 23, 0.7);
 }
 
 .modal-card {
@@ -487,11 +490,12 @@ textarea:focus {
   bottom: 20px;
   padding: 11px 16px;
   border-radius: 10px;
-  background: #0f172a;
-  color: #ffffff;
+  background: var(--surface-subtle);
+  color: var(--text);
+  border: 1px solid #475569;
   font-size: 0.88rem;
   font-weight: 500;
-  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+  box-shadow: 0 10px 25px rgba(2, 6, 23, 0.5);
   z-index: 50;
 }
 
