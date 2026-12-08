@@ -1,0 +1,14 @@
+services:
+  expense-ledger:
+    build: .
+    ports:
+      - "2000:2000"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=2000
+    volumes:
+      - expense_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  expense_data:

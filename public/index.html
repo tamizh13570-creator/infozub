@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense Ledger — Track, Edit &amp; Manage Expenses</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Personal Finance</p>
+        <h1>Expense Ledger</h1>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" id="exportCsvBtn" class="btn btn-secondary">Export CSV</button>
+      </div>
+    </header>
+
+    <section class="summary-grid" aria-label="Expense summary">
+      <article class="stat-card">
+        <span class="stat-label">Total Shown</span>
+        <strong class="stat-value" id="totalShown">$0.00</strong>
+        <span class="stat-sub" id="totalAllSub">Across 0 expenses</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">This Month</span>
+        <strong class="stat-value" id="thisMonthTotal">$0.00</strong>
+        <span class="stat-sub" id="thisMonthLabel">Current month</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Average Expense</span>
+        <strong class="stat-value" id="averageExpense">$0.00</strong>
+        <span class="stat-sub">Per matching entry</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Top Category</span>
+        <strong class="stat-value stat-value-sm" id="topCategory">—</strong>
+        <span class="stat-sub" id="topCategoryAmount">No expenses yet</span>
+      </article>
+    </section>
+
+    <main class="main-grid">
+      <aside class="sidebar">
+        <section class="panel">
+          <h2>Add Expense</h2>
+          <form id="addExpenseForm" class="expense-form" novalidate>
+            <div class="field">
+              <label for="addTitle">Title</label>
+              <input id="addTitle" name="title" type="text" maxlength="120" placeholder="e.g. Grocery shopping" required />
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="addAmount">Amount ($)</label>
+                <input id="addAmount" name="amount" type="number" step="0.01" min="0.01" placeholder="0.00" required />
+              </div>
+              <div class="field">
+                <label for="addDate">Date</label>
+                <input id="addDate" name="date" type="date" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="addCategory">Category</label>
+              <select id="addCategory" name="category"></select>
+            </div>
+
+            <div class="field">
+              <label for="addNotes">Notes <span class="optional">(optional)</span></label>
+              <textarea id="addNotes" name="notes" rows="2" maxlength="300" placeholder="Merchant, card used, or details"></textarea>
+            </div>
+
+            <p id="addFormError" class="form-error" role="alert" hidden></p>
+
+            <button type="submit" class="btn btn-primary btn-full" id="addSubmitBtn">Add Expense</button>
+          </form>
+        </section>
+
+        <section class="panel">
+          <h2>Category Breakdown</h2>
+          <div id="categoryBreakdown" class="breakdown-list">
+            <p class="muted">Add expenses to view spending by category.</p>
+          </div>
+        </section>
+      </aside>
+
+      <section class="content-area panel">
+        <div class="toolbar">
+          <div class="toolbar-title">
+            <h2>Expenses</h2>
+            <span class="badge" id="expenseCountBadge">0</span>
+          </div>
+
+          <div class="filters">
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Search title or notes..."
+              aria-label="Search expenses"
+            />
+            <select id="filterCategory" aria-label="Filter by category">
+              <option value="all">All categories</option>
+            </select>
+            <input id="filterMonth" type="month" aria-label="Filter by month" />
+            <select id="sortSelect" aria-label="Sort expenses">
+              <option value="date-desc">Newest first</option>
+              <option value="date-asc">Oldest first</option>
+              <option value="amount-desc">Highest amount</option>
+              <option value="amount-asc">Lowest amount</option>
+            </select>
+            <button type="button" id="clearFiltersBtn" class="btn btn-ghost">Reset</button>
+          </div>
+        </div>
+
+        <div id="expenseList" class="expense-list" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="editModal" class="modal" aria-labelledby="editModalTitle">
+    <form id="editExpenseForm" class="modal-card expense-form" method="dialog" novalidate>
+      <div class="modal-header">
+        <h2 id="editModalTitle">Edit Expense</h2>
+        <button type="button" id="closeEditModalBtn" class="btn-icon" aria-label="Close edit dialog">&times;</button>
+      </div>
+
+      <input type="hidden" id="editId" />
+
+      <div class="field">
+        <label for="editTitle">Title</label>
+        <input id="editTitle" name="title" type="text" maxlength="120" required />
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="editAmount">Amount ($)</label>
+          <input id="editAmount" name="amount" type="number" step="0.01" min="0.01" required />
+        </div>
+        <div class="field">
+          <label for="editDate">Date</label>
+          <input id="editDate" name="date" type="date" required />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="editCategory">Category</label>
+        <select id="editCategory" name="category"></select>
+      </div>
+
+      <div class="field">
+        <label for="editNotes">Notes</label>
+        <textarea id="editNotes" name="notes" rows="2" maxlength="300"></textarea>
+      </div>
+
+      <p id="editFormError" class="form-error" role="alert" hidden></p>
+
+      <div class="modal-actions">
+        <button type="button" id="cancelEditBtn" class="btn btn-secondary">Cancel</button>
+        <button type="submit" id="saveEditBtn" class="btn btn-primary">Save Changes</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
